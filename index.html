@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shamsul Mohd Sharif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0a;
+      --surface:   #141414;
+      --border:    #232323;
+      --accent:    #c9a84c;
+      --accent2:   #e8c97e;
+      --text:      #f0f0f0;
+      --muted:     #888;
+      --card-bg:   #181818;
+      --radius:    14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 64px;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    /* ── Card wrapper ── */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Avatar ── */
+    .avatar-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+    .avatar-ring img,
+    .avatar-ring .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--surface);
+    }
+    .avatar-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--accent);
+      background: var(--surface);
+      border-radius: 50%;
+    }
+
+    /* ── Name & meta ── */
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge svg { width: 12px; height: 12px; }
+
+    .bio {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 380px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    /* ── Goals section ── */
+    .goals-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .goals {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .goal-item:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-1px);
+    }
+    .goal-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(201,168,76,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .goal-icon svg { width: 18px; height: 18px; }
+    .goal-text { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+    .goal-text span { color: var(--muted); font-size: 0.75rem; display: block; margin-top: 2px; }
+
+    /* ── Links ── */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.22s;
+    }
+    .link-btn:hover { transform: translateY(-2px); }
+    .link-btn:hover::before { opacity: 1; }
+    .link-btn:active { transform: translateY(0); }
+
+    /* Instagram */
+    .link-btn.instagram::before {
+      background: linear-gradient(135deg,
+        rgba(255,99,72,0.08),
+        rgba(193,53,132,0.08),
+        rgba(88,81,219,0.08));
+    }
+    .link-btn.instagram:hover { border-color: rgba(193,53,132,0.45); }
+
+    /* Email */
+    .link-btn.email::before {
+      background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(232,201,126,0.06));
+    }
+    .link-btn.email:hover { border-color: rgba(201,168,76,0.45); }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .link-icon svg { width: 20px; height: 20px; }
+    .instagram .link-icon {
+      background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+    }
+    .email .link-icon {
+      background: rgba(201,168,76,0.15);
+      color: var(--accent);
+    }
+
+    .link-label { font-weight: 600; font-size: 0.88rem; }
+    .link-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+    .link-arrow { color: var(--muted); flex-shrink: 0; }
+    .link-arrow svg { width: 16px; height: 16px; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 48px;
+      font-size: 0.68rem;
+      color: #444;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Avatar -->
+  <div class="avatar-ring">
+    <img src="02FD3AAD-E1B4-4472-BAE5-951DF5566DBA.jpg" alt="Shamsul Mohd Sharif" />
+  </div>
+
+  <!-- Name -->
+  <h1>Shamsul Mohd Sharif</h1>
+
+  <div class="badge">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+    </svg>
+    Singapore
+  </div>
+
+  <!-- Bio -->
+  <p class="bio">
+    Technical Officer at a Natural Gas Station in Singapore — keeping the infrastructure running safely and efficiently.
+  </p>
+
+  <div class="divider"></div>
+
+  <!-- Goals -->
+  <div class="goals-title">Current Goals</div>
+  <div class="goals">
+
+    <div class="goal-item">
+      <div class="goal-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>
+        </svg>
+      </div>
+      <div class="goal-text">
+        Build an HBB App
+        <span>Creating a home-based business application</span>
+      </div>
+    </div>
+
+    <div class="goal-item">
+      <div class="goal-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/>
+        </svg>
+      </div>
+      <div class="goal-text">
+        Stock Market Newsletter Landing Page
+        <span>Designing a landing page for market insights</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Links -->
+  <div class="links">
+
+    <a class="link-btn instagram" href="https://www.instagram.com/gezo8/" target="_blank" rel="noopener">
+      <div class="link-left">
+        <div class="link-icon">
+          <!-- Instagram icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-label">Instagram</div>
+          <div class="link-sub">@gezo8</div>
+        </div>
+      </div>
+      <div class="link-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </div>
+    </a>
+
+    <a class="link-btn email" href="mailto:gezo8@yahoo.com.sg">
+      <div class="link-left">
+        <div class="link-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-label">Email Me</div>
+          <div class="link-sub">gezo8@yahoo.com.sg</div>
+        </div>
+      </div>
+      <div class="link-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </div>
+    </a>
+
+  </div>
+
+</div>
+
+<footer>© 2026 Shamsul Mohd Sharif &nbsp;·&nbsp; Singapore</footer>
+
+</body>
+</html>
